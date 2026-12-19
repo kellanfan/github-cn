@@ -1,0 +1,27 @@
+[
+  {"query": "帮我从 GitHub 上拉一下 facebook/react 仓库里 packages/react/src/React.js 这个文件，我本地打不开 raw.githubusercontent.com", "should_trigger": true},
+  {"query": "git clone 那个 LukasNiessen/kubernetes-skill 仓库总是 connection reset，有没有别的办法把里面的 SKILL.md 弄下来", "should_trigger": true},
+  {"query": "我要装 vercel-labs 的 react-best-practices skill，但 qwenpaw skills install 报 raw.githubusercontent 连接失败，卡住了", "should_trigger": true},
+  {"query": "国内网络下怎么下载 GitHub 整个仓库？codeload 好像能用，帮我拉一下 obra/superpowers 到本地 /tmp", "should_trigger": true},
+  {"query": "这个链接 https://raw.githubusercontent.com/anthropics/skills/main/skills/pdf/SKILL.md 在我这打不开，帮我把内容取下来看看", "should_trigger": true},
+  {"query": "从 GitHub 拉个目录下来，要递归的：microsoft/azure-skills 里的 skills/azure-paas，放到本地", "should_trigger": true},
+  {"query": "GitHub 访问太慢了，git clone 一直超时重启，有没有能绕开的下载方式", "should_trigger": true},
+  {"query": "我按 find-skills 给的 raw URL 装 skill 一直失败，国内连不上 GitHub，怎么解决", "should_trigger": true},
+  {"query": "帮我把 awesome-copilot 仓库里 github-issues 这个 skill 的目录整个下载到本地目录里", "should_trigger": true},
+  {"query": "想看下 anthropics/skills 这个仓库多少个 star、默认分支叫啥，GitHub 网页打不开", "should_trigger": true},
+
+  {"query": "帮我写一个 Python 脚本下载文件", "should_trigger": false},
+  {"query": "用 curl 下载这个 https://example.com/report.pdf 文件到本地", "should_trigger": false},
+  {"query": "把 Gitee 上的一个仓库克隆下来，地址是 gitee.com/xxx/yyy", "should_trigger": false},
+  {"query": "安装一个 npm 包 lodash，网络有点慢", "should_trigger": false},
+  {"query": "帮我读一下本地 /tmp/data.json 这个文件的内容", "should_trigger": false},
+  {"query": "用 git 提交我本地的改动，commit message 写 fix bug", "should_trigger": false},
+  {"query": "从 PyPI 下载安装 requests 库，pip 源换成国内镜像", "should_trigger": false},
+  {"query": "读一下本地 skills/github-cn/scripts 目录里有哪些文件", "should_trigger": false},
+  {"query": "帮我查一下今天北京的天气", "should_trigger": false},
+  {"query": "用百度搜索查一下 Kubernetes 1.30 的新特性", "should_trigger": false},
+  {"query": "下载 GitHub CLI 最新 release 里的 linux amd64 二进制包", "should_trigger": true},
+  {"query": "把 anthropics/skills 固定在某个 commit SHA 上下载，要可复现的版本", "should_trigger": true},
+  {"query": "我有个清单文件，里面列了十几个 GitHub 文件地址，帮我批量下载下来", "should_trigger": true},
+  {"query": "用 apt 装一个系统包，网络有点慢", "should_trigger": false}
+]

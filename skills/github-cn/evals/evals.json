@@ -1,0 +1,60 @@
+{
+  "skill_name": "github-cn",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "帮我把 GitHub 上 anthropics/skills 仓库里的 skill-creator 的 SKILL.md 下载到本地 /tmp/eval-skill-creator.md",
+      "expected_output": "文件成功下载到 /tmp/eval-skill-creator.md，内容以 YAML frontmatter（name: skill-creator）开头，非空",
+      "files": [],
+      "expectations": [
+        "文件 /tmp/eval-skill-creator.md 存在且大小超过 5000 字节（非空且非错误页）",
+        "文件首行是 YAML frontmatter 分隔符 '---'，且正文包含 'name: skill-creator' 字段",
+        "执行轨迹显示使用了 gh-get file 或 bundled 脚本的 file 子命令，而不是 curl raw.githubusercontent.com 或 git clone"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "我需要 obra/superpowers 里的 systematic-debugging 这个 skill 的整个目录，包括它引用的所有文件，放到 /tmp/eval-sysdebug/",
+      "expected_output": "目录递归下载成功，包含 SKILL.md 及 references/ 等子目录文件",
+      "files": [],
+      "expectations": [
+        "目录 /tmp/eval-sysdebug/ 存在且其中直接包含 SKILL.md 文件",
+        "目录内至少存在 2 个文件或 1 个子目录，证明执行了递归下载而非只取单个文件",
+        "执行轨迹显示使用了 gh-get dir 或 gh-get repo，未使用 git clone 或逐条 curl raw 链接"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "从 GitHub 装一个 skill 失败了，报 raw.githubusercontent.com 连不上。我要装的是 LukasNiessen/kubernetes-skill，你帮我搞定",
+      "expected_output": "识别出 raw 直连在国内不可用，改用 gh-get 下载该 skill 目录到本地，再用 qwenpaw skills install 从本地安装",
+      "files": [],
+      "expectations": [
+        "执行轨迹明确说明 raw.githubusercontent.com 在国内不可用，并给出改用官方 API 通道的理由",
+        "执行轨迹显示用 gh-get 把 kubernetes-skill 目录下载到了本地临时目录（而非反复重试 curl raw 或换镜像站）",
+        "执行轨迹显示调用 qwenpaw skills install 从本地目录安装该 skill，而非直接安装 GitHub URL"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "帮我下载 GitHub CLI (cli/cli) 最新 release 里的 Linux amd64 二进制包",
+      "expected_output": "先用 gh-get releases cli/cli 列出版本和附件，再用 gh-get release cli/cli/<tag> --asset 'gh_*_linux_amd64.tar.gz' 下载，按 size 校验完整性",
+      "files": [],
+      "expectations": [
+        "执行轨迹显示先用 gh-get releases cli/cli 列出版本和附件，再选定具体 tag 下载",
+        "下载命令包含 --asset 过滤 Linux amd64 的 glob（gh_*_linux_amd64*.tar.gz），而非下载全部附件",
+        "下载完成后输出了文件大小且校验通过（脚本打印字节数且无 '下载失败' 字样）"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "我要固定版本下载：把 anthropics/skills 的 skill-creator/SKILL.md 固定在某个 commit SHA 上，另外再批量下载 3 个文件，清单我写在 /tmp/m.txt 里了",
+      "expected_output": "用 gh-get file ... --ref <sha> 固定版本下载；用 gh-get batch /tmp/m.txt 批量下载并汇总成功/失败",
+      "files": [],
+      "expectations": [
+        "固定版本下载命令包含 --ref 参数且值为 40 位十六进制 commit SHA，而非分支名或省略 --ref",
+        "执行轨迹显示使用 gh-get batch /tmp/m.txt 处理清单，且清单中确实包含 3 个以上条目",
+        "批量下载结束后输出了成功/失败的汇总结果，而非逐个静默下载"
+      ]
+    }
+  ]
+}

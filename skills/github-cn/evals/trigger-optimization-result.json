@@ -1,0 +1,19 @@
+{
+  "skill_name": "github-cn",
+  "method": "manual blind-judge (claude -p CLI unavailable: no Anthropic API key in env)",
+  "baseline": {
+    "description_length": 313,
+    "accuracy": "19/20",
+    "miss": "query#10 (查仓库 star/默认分支) — description 未覆盖 info 场景"
+  },
+  "optimized": {
+    "description_length": 448,
+    "accuracy": "20/20",
+    "changes": [
+      "补入 '查询 GitHub 仓库信息（star、默认分支、大小）' 覆盖 info 场景",
+      "补入 '打开 GitHub 网页查信息失败' 触发词",
+      "加入负向边界 '仅限 github.com 域名；Gitee/npm/PyPI/普通 http 下载/本地文件不触发'"
+    ]
+  },
+  "eval_queries": "skills/github-cn/evals/trigger-eval.json (10 should-trigger + 10 should-not-trigger)"
+}

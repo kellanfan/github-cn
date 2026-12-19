@@ -1,0 +1,17 @@
+{
+  "skill_name": "github-cn",
+  "method": "real-agent blind judge — independent QwenPaw QA agent, answers hidden & queries shuffled (seed 20261219)",
+  "note": "用 QwenPaw 独立 agent 对 24 条 query 逐条判定是否触发，判定前隐藏 should_trigger 标签并打乱顺序；贴近本 skill 实际运行的 QwenPaw 触发环境，但非 Claude 原生 claude -p 评测（当前环境无 CLI/API key）。",
+  "judge_agent": "QwenPaw_QA_Agent_0.2",
+  "date": "2026-12-19",
+  "eval_set": "skills/github-cn/evals/trigger-eval.json (13 should-trigger + 11 should-not-trigger)",
+  "summary": {
+    "accuracy": "24/24 (100%)",
+    "precision": "13/13 (100%)",
+    "recall": "13/13 (100%)",
+    "specificity": "11/11 (100%)",
+    "false_positive": [],
+    "false_negative": []
+  },
+  "supersedes": "trigger-optimization-result.json 中的手动盲判 20/20（已废弃，非真实 agent）"
+}

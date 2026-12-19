@@ -1,0 +1,49 @@
+{
+  "skill_name": "github-cn",
+  "eval_type": "with-skill vs baseline",
+  "date": "2026-12-19",
+  "method": "5 功能用例，各 spawn 两个 subagent：with_skill 组加载 SKILL.md 且用 gh-get；baseline 组屏蔽 github-cn skill 与 gh-get，仅用 curl/git/自建脚本。两组独立真实执行，输出与 transcript 落各自目录。按 evals.json 的 15 条 expectations 用 grader 规范(text/passed/evidence)打分。",
+  "judge_note": "评分基于程序化核验文件内容（大小/frontmatter/文件数/哈希）+ transcript 的工具使用记录，非 eyeball。",
+  "results": {
+    "eval-1-download-single-file": {
+      "with": "3/3",
+      "without": "2/3"
+    },
+    "eval-2-download-directory": {
+      "with": "3/3",
+      "without": "2/3"
+    },
+    "eval-3-install-skill": {
+      "with": "3/3",
+      "without": "2/3"
+    },
+    "eval-4-release-asset": {
+      "with": "2/3（重跑后；CDN 限制未完成下载，但拒绝坏包）",
+      "without": "2/3（原 3/3 改判：2.9MB 残缺包假成功）"
+    },
+    "eval-5-ref-batch": {
+      "with": "3/3",
+      "without": "2/3"
+    }
+  },
+  "aggregate": {
+    "with": "14/15 (93%)",
+    "without": "10/15 (67%)"
+  },
+  "key_findings": [
+    "4/5 用例 with-skill 组满分 3/3，baseline 组均 2/3：baseline 都能完成任务，但都要先撞 raw 重置 / git clone 重置 / github 超时的墙，再自行摸索 api.github.com 或 codeload，平均多花 6-11 步。",
+    "with-skill 组直接读 SKILL.md 走 gh-get，一步到位，遵守 Iron Law 不碰 raw/git clone；baseline 组 5/5 都先撞墙，eval-3 还自行写了 urllib+base64 下载器并命中 API 限流。",
+    "关键质量差异在 eval-4：CDN 受限下 with 组（gh-get）因 size 校验拒绝落盘坏包、明确报错；baseline 却把 2.9MB 残缺包（gzip 校验失败）当成功。skill 的校验机制防止了坏包污染。",
+    "skill 核心价值：省去试错、直接走可用通道、内置校验（宁可失败也不落盘坏包）、固定版本，而非 baseline 做不到。"
+  ],
+  "honest_conclusion": "AB 对比（14/15 vs 10/15）显示 skill 在流程规范性、效率、校验正确性上均有明显优势。baseline 靠自建 API 调用也能完成大部分下载任务，但试错成本高且缺乏完整性校验（eval-4 假成功）。eval-4 的 with 组未下载成功是网络限制（CDN 17KB/s + 连接失败），非 skill 缺陷；其行为（拒绝坏包）反而是正确示范。",
+  "pending": "无。eval-4 with 组已重跑并重新评分，结论已更新。",
+  "workspace": "tmp/github-cn-workspace/iteration-1/",
+  "rerun": {
+    "date": "2026-12-19 14:25-14:55 UTC",
+    "trigger": "配额恢复后按用户要求主动串行重跑 eval-4 with 组",
+    "finding": "with 组两次下载均因 CDN 受限失败（600s 下 10MB@17KB/s 超时；release-assets.githubusercontent.com 连接失败），但 gh-get 正确拒绝落盘坏包，未留残缺文件。",
+    "baseline_recheck": "复查发现 baseline 的 2.9MB 附件 gzip 校验失败（unexpected end of file），实为残缺包却当成功汇报——已将第3条 expectation 从通过改判为不通过。",
+    "impact": "with 从 12/15→14/15，baseline 从 11/15→10/15，最终 14/15 vs 10/15。"
+  }
+}
