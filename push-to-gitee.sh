@@ -5,7 +5,7 @@ set -euo pipefail
 
 if [ -z "${1:-}" ]; then
   echo "用法: bash push-to-gitee.sh <Gitee仓库URL>"
-  echo "例:   bash push-to-gitee.sh https://gitee.com/icyfk1989/github-cn.git"
+  echo "例:   bash push-to-gitee.sh https://gitee.com/kellanfan/github-cn.git"
   exit 1
 fi
 
