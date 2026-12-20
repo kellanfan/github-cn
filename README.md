@@ -31,13 +31,13 @@
 ### 方式一：QwenPaw CLI（从本仓库）
 
 ```bash
-qwenpaw skills install https://gitee.com/<你的用户名>/github-cn/raw/main/skills/github-cn/SKILL.md
+qwenpaw skills install https://github.com/kellanfan/github-cn/raw/main/skills/github-cn/SKILL.md
 ```
 
 或先克隆再本地导入：
 
 ```bash
-git clone https://gitee.com/<你的用户名>/github-cn.git
+git clone https://github.com/kellanfan/github-cn.git
 qwenpaw skills install ./github-cn/skills/github-cn --enable
 ```
 
@@ -49,7 +49,7 @@ skill 位于 [`skills/github-cn/`](skills/github-cn/)，符合标准 SKILL.md �
 npx skills add <owner>/github-cn
 ```
 
-> 注：Gitee 仓库不会被 skills.sh 自动索引（其索引基于 npm/GitHub 安装 telemetry）。若需上 skills.sh，请把本目录同步到 GitHub 公开仓库。
+> 注：本仓库已在 GitHub 公开，别人用 `npx skills add kellanfan/github-cn` 安装时会触发 telemetry，被 skills.sh 自动索引（无需手动提交）。
 
 ### 方式三：直接用脚本
 
